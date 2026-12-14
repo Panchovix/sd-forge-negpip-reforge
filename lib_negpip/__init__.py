@@ -16,12 +16,12 @@ You should have received a copy of the GNU Affero General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 """
 
-try:
-    from backend import shared  # noqa
-except ImportError:
-    IS_NEO = False
-else:
-    IS_NEO = True
+import importlib.util
+
+IS_NEO: bool = importlib.util.find_spec("backend") is not None
+IS_REFORGE: bool = (
+    not IS_NEO and importlib.util.find_spec("modules_forge.native_pipeline") is not None
+)
 
 INCOMPATIBLE_EXTENSIONS: set[str] = {
     "Forge Couple",

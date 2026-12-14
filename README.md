@@ -1,13 +1,22 @@
-# SD Forge Negative Prompt in Prompt
-This is an Extension for Forge [Classic](https://github.com/Haoming02/sd-webui-forge-classic/tree/classic) / [Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo), which implements **NegPip**, allowing you to give words a negative emphasis inside the positive prompt field to suppress a concept, or vice versa.
+# SD Forge Negative Prompt in Prompt (reForge)
+
+This is a **reForge (Gradio 6 + ComfyUI backend)** fork of [`sd-forge-negpip`](https://github.com/Haoming02/sd-forge-negpip), implementing **NegPiP** (Negative Prompt in Prompt) so you can assign negative emphasis weights inside the positive prompt field to suppress a concept, or inside the negative prompt field to enforce a concept.
+
+Also remains compatible with Forge [Classic](https://github.com/Haoming02/sd-webui-forge-classic/tree/classic) and [Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo).
 
 > [!IMPORTANT]
-> Only **SD1** / **SDXL** / **Anima** are supported
+> ### Supported Architectures on reForge
+> - **SD 1.5 / SD 2.x** (including `batch_size > 1` with `parallel_rows_calc_cond_batch`)
+> - **SDXL** (including `batch_size > 1` with `parallel_rows_calc_cond_batch`)
+> - **Anima (2B & 3.8B)** via reForge's native ComfyUI pipeline (including Anima 3.8B Dual Semantic Connector / CrossAdapter, with zero global monkey-patching of `comfy/` modules and full SageAttention speed)
+>
+> ### Side-by-Side Coexistence with `neo-krea2-negpip`
+> This extension automatically stands down without modifying prompts or models on all other native DiT, video, and audio families (**Krea 2**, **MOSS-Image**, **MiniMax H3**, **Ideogram 4**, **Flux**, **SD3**, **Lumina 2**, **Qwen-Image**, **Wan**, **LTX**, **ACE-Step**, etc.), so it can be installed side-by-side with `neo-krea2-negpip` (which handles Krea 2, MOSS-Image, MiniMax H3, and Ideogram 4).
 
 ## How to Use
 
-- add `(foo:-1.0)` in the `positive prompt` to **remove** a concept
-- add `(bar:-1.0)` in the `negative prompt` to **enforce** a concept
+- Add `(foo:-1.0)` in the `positive prompt` to **remove** a concept
+- Add `(bar:-1.0)` in the `negative prompt` to **enforce** a concept
 
 ## Examples
 

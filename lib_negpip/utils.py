@@ -4,19 +4,23 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from modules.processing import StableDiffusionProcessing
 
-from lib_negpip import IS_NEO
+from lib_negpip import IS_NEO, IS_REFORGE
 
 NEG_PATTERN = re.compile(r"\(\s*(?:[^\\(:)]|\\[\(\)])+?\s*\:\s*-\s*\d*\.?\d+\s*\)")
 
 
 def reset_prompt_cache(p: "StableDiffusionProcessing"):
-    c = 3 if IS_NEO else 2
+    if hasattr(p, "clear_prompt_cache"):
+        p.clear_prompt_cache()
 
-    p.cached_c = [None] * c
-    p.cached_uc = [None] * c
-    if hasattr(p, "cached_hr_c"):
-        p.cached_hr_c = [None] * c
-        p.cached_hr_uc = [None] * c
+    c = 3 if (IS_NEO or IS_REFORGE) else 2
+    for name in ("cached_c", "cached_uc", "cached_hr_c", "cached_hr_uc"):
+        cache = getattr(p, name, None)
+        if isinstance(cache, list):
+            for i in range(len(cache)):
+                cache[i] = None
+        elif name in ("cached_c", "cached_uc"):
+            setattr(p, name, [None] * c)
 
 
 def hr_dealer(p: "StableDiffusionProcessing") -> tuple[bool, bool]:
@@ -37,9 +41,9 @@ def have_negative(prompts: list[str]) -> bool:
 def any_negative(p: "StableDiffusionProcessing") -> bool:
     return any(
         [
-            have_negative(p.prompts),
-            have_negative(p.negative_prompts),
-            have_negative(getattr(p, "hr_prompts", None) or ""),
-            have_negative(getattr(p, "hr_negative_prompts", None) or ""),
+            have_negative(getattr(p, "prompts", None) or ()),
+            have_negative(getattr(p, "negative_prompts", None) or ()),
+            have_negative(getattr(p, "hr_prompts", None) or ()),
+            have_negative(getattr(p, "hr_negative_prompts", None) or ()),
         ]
     )
